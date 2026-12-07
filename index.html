@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long Phan Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<style>
+/* VOICE occasion: a game designer's personal portfolio, confident and playful but readable by recruiters
+   IDEA a game's stage-select screen: the career is a track at true time scale, the AI-built games are the newest stages
+   PICTURE the 13-year career band in the first screen; each featured game gets its own code-drawn board scene
+   COLOUR white ground, ink #16131a, vermilion #d4382c (lead roles), jade #0f7b6c (designer), sun #f5b81c (product owner)
+   TYPE Baloo 2 for titles (the font of his own games), Be Vietnam Pro for text
+   LAYOUT title and figures across the top, band full width beneath; games as wide alternating rows; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121015);--ink:light-dark(#16131a,#f3eee6);--dim:light-dark(#5d5660,#b3aab0);--line:light-dark(#e6e0e3,#2c2730);--panel:light-dark(#f7f3ef,#1b181f);--red:#d4382c;--jade:#0f7b6c;--sun:#f5b81c;--deep:light-dark(#1f1a24,#0b0a0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:8px}
+h3{font-size:26px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.role{font-size:20px;font-weight:700;margin:6px 0 10px}
+.contact{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:15px}
+.contact a{color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.nums div{border-top:3px solid var(--ink);padding-top:6px}
+.nums b{display:block;font:800 clamp(34px,4vw,46px)/1 "Baloo 2",sans-serif}
+.nums span{font-size:14px;color:var(--dim)}
+.career{margin-top:34px}
+.track{position:relative;height:118px}
+.lane{position:absolute;left:0;right:0;height:46px;border-radius:10px;background:var(--panel)}
+.l1{top:0}.l2{top:52px;height:30px}
+.seg{position:absolute;top:0;bottom:0;border-radius:8px;display:flex;align-items:center;padding:0 8px;color:#fff;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;box-shadow:inset 0 -4px 0 #0002}
+.seg.d{background:var(--jade)}.seg.l{background:var(--red)}.seg.p{background:var(--sun);color:#2a1d00}.seg.a{background:var(--deep);color:#fff;outline:2px dashed var(--sun);outline-offset:-2px}
+.l2 .seg{overflow:visible;padding:0;min-width:12px}.l2 .seg span{position:absolute;left:calc(100% + 8px);color:var(--ink);font-size:13px}.l2 .seg.a span{left:auto;right:calc(100% + 8px)}
+.seg.tight span{visibility:hidden}
+.ticks{position:absolute;left:0;right:0;top:90px;height:24px;font-size:13px;color:var(--dim)}
+.ticks span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px;margin-top:22px;font-size:15px}
+.jobs div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.jobs time{flex:none;width:108px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.jobs i{flex:none;width:10px;height:10px;border-radius:3px;margin-top:7px}
+.lab{background:var(--deep);color:#f3eee6}
+.lab p.lead{color:#cfc6cc;font-size:17px}
+.game{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 44px;align-items:center;padding:34px 0;border-top:1px solid #ffffff1f}
+.game:nth-of-type(even) .shots,.game:nth-of-type(even) .bqart{order:2}
+.shots{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.shots img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 0 0 1px #ffffff26,0 10px 24px #0008}
+.game.wide{grid-template-columns:minmax(0,1fr)}
+.game.wide .bqart{order:0}
+.bqart img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 0 0 1px #ffffff26,0 10px 24px #0008}
+.bqart .row,.bqart .ui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.bqart .ui{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bqart .ui img{aspect-ratio:16/9;object-fit:cover}
+.bqart .row img{aspect-ratio:16/9;object-fit:cover}
+.bqart .cap{font-size:13px;color:#a79fa5;margin:8px 0 0}
+@media(max-width:600px){.bqart .ui{grid-template-columns:minmax(0,1fr)}}
+.shots.bq{grid-template-columns:minmax(0,3.13fr) minmax(0,1fr)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;background:#ffffff1a;color:#f3eee6;margin:0 6px 8px 0}
+.game p{color:#d9d0d6}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{background:#ffffff10;border-radius:10px;padding:8px 10px}
+.facts b{display:block;font:800 26px/1 "Baloo 2",sans-serif;color:var(--sun)}
+.facts span{font-size:13px;color:#cfc6cc}
+.game ul{margin:0 0 14px;padding-left:20px;color:#d9d0d6}
+.game li{margin:3px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--sun);color:#2a1d00}
+.btn.o{background:transparent;color:#f3eee6;box-shadow:inset 0 0 0 2px #ffffff55}
+.btn.soon{background:transparent;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun);cursor:default}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.note{font-size:13px;color:#a79fa5;margin-top:10px}
+.titles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+.card small{display:block;color:var(--dim);font-size:13px;margin-bottom:4px}
+.card b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif;margin-bottom:6px}
+.card p{font-size:14px;margin:0;color:var(--dim)}
+.card{text-decoration:none;display:block}
+.card em{display:block;font-style:normal;font-weight:700;font-size:15px;margin-top:6px;color:var(--red)}
+.card:hover b{text-decoration:underline}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:18px}
+.skills h3{font-size:22px;margin-bottom:6px;padding-bottom:6px;border-bottom:3px solid var(--red)}
+.skills ul{list-style:none;margin:0;padding:0;font-size:15px}
+.skills li{padding:3px 0}
+footer{background:var(--red);color:#fff}
+footer h2{color:#fff}
+footer .contact,footer .contact a{color:#fff;font-size:17px}
+@media(max-width:1100px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.titles,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top,.game{grid-template-columns:minmax(0,1fr)}.game:nth-of-type(even) .shots,.game:nth-of-type(even) .bqart{order:0}}
+@media(max-width:600px){.jobs,.titles,.skills{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.l1 .seg{padding:0 4px}.l2 .seg span{display:none}.track{height:104px}.ticks{top:86px}}
+@media(prefers-reduced-motion:no-preference){.seg{animation:grow .7s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}}}
+.lang{position:fixed;top:12px;right:24px;z-index:10;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 4px 14px #0002}
+.lang button{font:700 14px/1 "Be Vietnam Pro",sans-serif;min-width:44px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--dim);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){header.band{padding-top:64px}}
+.lang button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="vi" aria-pressed="false">VI</button></div>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Phan Trọng Long</h1>
+      <div class="role">Product Owner and Lead Game Designer</div>
+      <p>13 years of mobile game design, from kids' EdTech to action roguelikes. Core loops, economy, monetization, team lead. Now also building whole games with AI.</p>
+      <div class="contact"><span>Hanoi, Vietnam</span><a href="mailto:phantronglongvn@gmail.com">phantronglongvn@gmail.com</a><span>+84 336 544 016</span><a href="https://www.linkedin.com/in/long-phan-9ab08a3a4">LinkedIn</a></div>
+    </div>
+    <div class="nums">
+      <div><b>13+</b><span>years in game design</span></div>
+      <div><b>23M+</b><span>downloads on titles I designed</span></div>
+      <div><b>8</b><span>people managed directly, largest team</span></div>
+      <div><b>3</b><span>AI-built playable games, 2026</span></div>
+    </div>
+  </div>
+  <div class="career">
+    <div class="track" id="track">
+      <div class="lane l1" id="l1"></div><div class="lane l2" id="l2"></div><div class="ticks" id="ticks"></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--jade)"></i>Game Designer</span><span><i style="background:var(--red)"></i>Lead Game Designer</span><span><i style="background:var(--sun)"></i>Product Owner</span><span><i style="background:var(--deep);outline:2px dashed var(--sun);outline-offset:-2px"></i>AI game production</span></div>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</div></header>
+
+<section class="band lab" id="ai"><div class="wrap">
+  <h2>Games I built with AI, 2026</h2>
+  <p class="lead">Solo, with Claude, Codex and AutoSprite. All playable in a browser.</p>
+
+  <article class="game">
+    <div class="shots"><img src="img/giangson-3.jpg" width="920" height="1800" alt="Giang Sơn start screen: map of six nations and leader cards"><img src="img/giangson-1.jpg" width="920" height="1800" alt="Giang Sơn setup: units on the 5 by 3 board, synergies and the shop"><img src="img/giangson-2.jpg" width="920" height="1800" alt="Giang Sơn battle: Đại Việt against Chiêm Thành with skills and damage numbers"></div>
+    <div>
+      <span class="tag">Auto-battler roguelike</span><span class="tag">Mobile web, HTML5</span>
+      <h3>Giang Sơn</h3>
+      <p>Auto-chess run across six medieval Asian kingdoms. Merge units, pick edicts, fight ghost teams of other players.</p>
+      <div class="facts"><div><b>96</b><span>units, 16 per nation</span></div><div><b>13</b><span>synergies + 7 formations</span></div><div><b>27</b><span>edicts (relics)</span></div><div><b>18</b><span>leaders</span></div></div>
+      <div class="btns"><a class="btn" href="https://claude.ai/artifact/ABM3sKRjap15hfwj6uVeDK">Play Giang Sơn</a></div>
+    </div>
+  </article>
+
+  <article class="game">
+    <div class="bqart"><img class="hero" src="img/bq-arena.jpg" width="1672" height="941" alt="Bát Quốc Tranh Hùng concept art: fighters of eight nations in the tournament arena"><div class="ui"><img src="img/bq-battle.jpg" width="1607" height="837" alt="In-game auto-battle: two teams of five fighters clash in the arena while the squad picks targets by tactic"><img src="img/bq-ui-phu.jpg" width="1366" height="768" alt="In-game PC layout: the Long Vân house hub with buildings, next match and news"></div><p class="cap">Concept art, an in-game auto-battle and the house hub (PC layout).</p></div>
+    <div>
+      <span class="tag">Auto-battler + club management</span><span class="tag">PC and mobile layouts</span>
+      <h3>Bát Quốc Tranh Hùng</h3>
+      <p>Auto-battler of 6 Southeast Asian nations with a club-management layer: run a fighters' house through 4-tier league seasons, sign and train fighters, then send them into auto-battles.</p>
+      <div class="facts"><div><b>96</b><span>units, 6 nations</span></div><div><b>32</b><span>clubs in a 4-tier league</span></div><div><b>49</b><span>fighter perks</span></div><div><b>27</b><span>royal edicts</span></div></div>
+      <div class="btns"><span class="btn soon" aria-disabled="true">Coming soon</span></div>
+    </div>
+  </article>
+
+  <article class="game">
+    <div class="shots"><img src="img/skynet-1.jpg" width="864" height="1536" alt="SKYNET 2046 stage 8: the hero fires at a scrap harvester robot"><img src="img/skynet-2.jpg" width="864" height="1536" alt="SKYNET 2046 logistics base: three buildings producing income per second"><img src="img/skynet-3.jpg" width="864" height="1536" alt="SKYNET 2046 training tab: skill slots and upgrades"></div>
+    <div>
+      <span class="tag">Idle RPG</span><span class="tag">Mobile portrait, HTML5 demo</span>
+      <h3>SKYNET 2046</h3>
+      <p>Sci-fi idle RPG: fight through 21 robot-held stages, seize the time gate, rebirth and go again.</p>
+      <div class="facts"><div><b>21</b><span>stages and bosses</span></div><div><b>34</b><span>skills in 3 weapon families</span></div><div><b>75</b><span>tracked events, 29 KPIs</span></div><div><b>32</b><span>wireframed screens</span></div></div>
+      <div class="btns"><a class="btn" href="https://claude.ai/artifact/JxtkdkCEUKgSyha3gdkZXU">Play demo v2</a></div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Studio titles</h2>
+  <p>16 games across 11 studios. Tap a card for its store page.</p>
+  <div class="titles" id="titles"></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>What I bring</h2>
+  <div class="skills">
+    <div><h3>Game design</h3><ul><li>Core loop and meta progression</li><li>Systems and combat design</li><li>Game economy and balancing</li><li>Monetization: IAP, battle pass, offers, rewarded ads</li><li>LiveOps and level design</li></ul></div>
+    <div><h3>Product</h3><ul><li>Product vision and roadmap</li><li>Backlog and prioritisation</li><li>Market and competitor research</li><li>Studio design QA process</li><li>Leading and mentoring designers</li></ul></div>
+    <div><h3>Data</h3><ul><li>Firebase / GA4 tracking plans</li><li>KPI design: retention, ARPDAU, LTV</li><li>Funnels and cohorts</li><li>A/B test design with Remote Config</li></ul></div>
+    <div><h3>AI production</h3><ul><li>Claude and Codex for code and data</li><li>AutoSprite for sprites and animation</li><li>HTML5, JavaScript, Canvas, PixiJS</li><li>Rapid prototyping to playable builds</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h2>Let's make the next one</h2>
+  <p>Open to Lead Game Designer, Product Owner and Monetization / Economy Designer roles.</p>
+  <div class="contact"><a href="mailto:phantronglongvn@gmail.com">phantronglongvn@gmail.com</a><span>+84 336 544 016</span><a href="https://www.linkedin.com/in/long-phan-9ab08a3a4">linkedin.com/in/long-phan-9ab08a3a4</a></div>
+</footer>
+
+<script>
+{
+const T0=2013,T1=2027;
+const jobs=[
+ {c:"Digiwave",n:"Digiwave",r:"Game Designer / UI-UX",s:2013.25,e:2015.17,k:"d",t:"04/13–03/15"},
+ {c:"Kyx Studio",n:"Kyx",r:"Lead Game Designer",s:2015.25,e:2017.92,k:"l",t:"04/15–12/17"},
+ {c:"Redantz",n:"Redantz",r:"Game Designer",s:2018.67,e:2020.0,k:"d",t:"09/18–01/20"},
+ {c:"Yogame",n:"Yogame",r:"Game Designer",s:2020.17,e:2021.25,k:"d",t:"03/20–04/21"},
+ {c:"Skymare",n:"Skymare",r:"Lead Game Designer",s:2021.25,e:2022.25,k:"l",t:"04/21–04/22"},
+ {c:"The Minder",n:"Minder",r:"Product Owner & GD (part-time)",s:2022.25,e:2022.67,k:"p",t:"04/22–09/22",lane:2},
+ {c:"Archer Game Studio",n:"Archer",r:"Lead Game Designer",s:2022.33,e:2024.42,k:"l",t:"05/22–06/24"},
+ {c:"Sava Game Studio",n:"Sava",r:"Product Owner & Lead GD",s:2024.42,e:2025.75,k:"p",t:"06/24–10/25"},
+ {c:"Inwave Global",n:"Inwave",r:"Lead Game Designer",s:2026.17,e:2026.95,k:"l",t:"03/26–now"},
+ {c:"Independent",n:"AI games",r:"AI game production",s:2026.83,e:2026.95,k:"a",t:"11/26–now",lane:2}
+];
+const col={d:"var(--jade)",l:"var(--red)",p:"var(--sun)",a:"var(--deep)"};
+const pct=x=>((x-T0)/(T1-T0)*100).toFixed(2)+"%";
+const segs=lane=>jobs.filter(j=>(j.lane||1)===lane).map(j=>`<div class="seg ${j.k}" style="left:${pct(j.s)};width:calc(${pct(j.e)} - ${pct(j.s)} - 3px)" title="${j.c}: ${j.r}"><span>${j.n}</span></div>`).join("");
+document.getElementById("l1").innerHTML=segs(1);
+document.getElementById("l2").innerHTML=segs(2);
+const yrs=[];for(let y=T0;y<=2026;y++)yrs.push(y);
+const tk=document.getElementById("ticks");
+const fit=()=>{for(const g of document.querySelectorAll(".l1 .seg")){g.classList.remove("tight");const sp=g.firstElementChild;if(sp&&sp.offsetWidth>g.clientWidth-12)g.classList.add("tight")}};
+const drawTicks=()=>{fit();const w=tk.clientWidth;const step=w<520?3:w<900?2:1;tk.innerHTML=yrs.filter(y=>(y-T0)%step===0).map(y=>`<span style="left:${pct(y+.5)}">${y}</span>`).join("")};
+const ro=new ResizeObserver(drawTicks);ro.observe(tk);
+document.getElementById("jobs").innerHTML=jobs.slice().reverse().map(j=>`<div><i style="background:${col[j.k]}"></i><time>${j.t}</time><span><b>${j.c}</b> · ${j.r}</span></div>`).join("");
+
+const titles=[
+ ["Inwave · 2026","Epic Trio: Roguelike Clash","Action roguelike · Lead GD","Monetization optimized, higher ROAS","https://play.google.com/store/apps/details?id=com.inwave.herobase"],
+ ["Sava · 2025","Dino Era","Hybrid-casual sim · Lead GD & PO","MVP, project team of 6","https://play.google.com/store/apps/details?id=com.SAVA.Dino"],
+ ["Archer · 2023","Sky Heroes","3D shoot 'em up · Lead GD","MVP, project team of 10","https://apkpure.com/vn/sky-heroes-airplane-shooting/com.archer.sky.heroes.airplane.shooting"],
+ ["The Minder · 2022","Planet Sandbox","Web3 sandbox FPS · Product Owner","New features and maps","https://planetsandbox.io/"],
+ ["Skymare · 2022","Plant Exodus","Web3 turn-based RPG · PO & GD","Project team of 10","https://playtoearn.com/blockchaingame/plant-exodus"],
+ ["Skymare · 2022","Ookeenga","Web3 troop-drop strategy · Mentor","Project team of 20","https://blogtienao.com/ookeenga-okg-coin/"],
+ ["Skymare · 2021","Step Hero","Web3 card tactics · Game Designer","Project team of 10","https://www.p2e.game/game/stephero"],
+ ["Yogame · 2021","Stick Fighter: Battle Royale","Hybrid-casual action · Game Designer","5M+ downloads, profitable","https://play.google.com/store/apps/details?id=com.os.falcon.yogame.stickfighter"],
+ ["Tripsoft · 2021 · short project","Mega Ramp Car","3D racing · Game Designer","12M+ downloads, profitable","https://appmagic.rocks/google-play/mega-ramp-car-super-car-game/com.top.mega.ramp.car.stunt.game3d?infoCountry=JP"],
+ ["Tripsoft · 2021 · short project","Real Car Parking: Drive School","3D parking · Game Designer","5M+ downloads, profitable","https://appmagic.rocks/google-play/real-car-parking-drive-school/com.top.real.car.parking.game3d.simulator?infoCountry=JP"],
+ ["Kyx · 2020 · freelance","Hoa","PC puzzle adventure · GD & Tester","Released on multiple platforms","https://www.hoathegame.com/"],
+ ["Redantz · 2019","Zombie Defense Z","Tower defense · Game Designer","500K+ downloads, profitable","https://play.google.com/store/apps/details?id=com.redantz.game.zdef"],
+ ["Tofu · 2018 · short project","Galaxy Gunner","Space shooter defense · Game Designer","1M+ downloads","https://2game.vn/galaxy-gunner-adventure-game-giai-tri-chat-luong-cho-phep-nguoi-choi-xa-dan-thoa-thich-post167954.html"],
+ ["Kyx · 2015–17","Vkids","Kids EdTech · Lead GD","10 educational games","https://vkidsapp.com/"],
+ ["Digiwave · 2014","Thiên Hạ Vô Địch","Card RPG · GD & UI","Delivered to partner","https://gamek.vn/mobile-social/thien-ha-vo-dich-game-thuan-viet-dam-chat-vo-hiep-20160119163235825.chn"],
+ ["Digiwave · 2013","Siêu Nhân Đại Chiến","Turn-based card RPG · Junior GD","Commercial success","https://gamek.vn/sieu-nhan-dai-chien.htm"]
+];
+document.getElementById("titles").innerHTML=titles.map(t=>`<a class="card" href="${t[4]}"><small>${t[0]}</small><b>${t[1]}</b><p>${t[2]}</p><em>${t[3]}</em></a>`).join("");
+
+}
+</script>
+<script>
+{
+const VI={"Product Owner and Lead Game Designer": "Product Owner và Lead Game Designer", "13 years of mobile game design, from kids' EdTech to action roguelikes. Core loops, economy, monetization, team lead. Now also building whole games with AI.": "13 năm thiết kế game mobile, từ game giáo dục cho trẻ em tới action roguelike. Core loop, economy, monetization, dẫn dắt team. Giờ còn tự làm trọn vẹn game bằng AI.", "Hanoi, Vietnam": "Hà Nội, Việt Nam", "years in game design": "năm làm game design", "downloads on titles I designed": "lượt tải các game tôi thiết kế", "people managed directly, largest team": "người, team lớn nhất quản lý trực tiếp", "AI-built playable games, 2026": "game chơi được làm bằng AI, 2026", "AI game production": "Sản xuất game bằng AI", "Product Owner & GD (part-time)": "Product Owner & GD (part-time)", "Independent": "Độc lập", "AI games": "Game AI", "03/26–now": "03/26–nay", "11/26–now": "11/26–nay", "Games I built with AI, 2026": "Game tôi làm bằng AI, 2026", "Solo, with Claude, Codex and AutoSprite. All playable in a browser.": "Làm một mình với Claude, Codex và AutoSprite. Tất cả chơi được ngay trên trình duyệt.", "Mobile web, HTML5": "Web mobile, HTML5", "Auto-battler + club management": "Auto-battler + quản lý CLB", "PC and mobile layouts": "Giao diện PC và mobile", "Mobile portrait, HTML5 demo": "Mobile màn dọc, demo HTML5", "Auto-chess run across six medieval Asian kingdoms. Merge units, pick edicts, fight ghost teams of other players.": "Auto-chess xuyên sáu vương quốc châu Á thời trung cổ. Ghép quân, chọn chiếu chỉ, đấu với đội hình ghost của người chơi khác.", "units, 16 per nation": "đơn vị, 16 mỗi nước", "synergies + 7 formations": "tộc hệ + 7 trận hình", "edicts (relics)": "chiếu chỉ (relic)", "leaders": "thủ lĩnh", "Play Giang Sơn": "Chơi Giang Sơn", "Concept art, an in-game auto-battle and the house hub (PC layout).": "Concept art, trận auto-battle trong game và màn hình nhà võ (giao diện PC).", "Auto-battler of 6 Southeast Asian nations with a club-management layer: run a fighters' house through 4-tier league seasons, sign and train fighters, then send them into auto-battles.": "Auto-battler sáu nước Đông Nam Á kèm lớp quản lý CLB: điều hành một nhà võ qua các mùa giải 4 hạng, chiêu mộ và huấn luyện võ sĩ, rồi đưa họ vào trận auto-battle.", "units, 6 nations": "đơn vị, 6 nước", "clubs in a 4-tier league": "CLB trong giải 4 hạng", "fighter perks": "đặc tính võ sĩ", "royal edicts": "chiếu chỉ", "Coming soon": "Sắp ra mắt", "Sci-fi idle RPG: fight through 21 robot-held stages, seize the time gate, rebirth and go again.": "Idle RPG khoa học viễn tưởng: đánh qua 21 màn do robot chiếm giữ, giành cổng thời gian, rebirth và chơi lại.", "stages and bosses": "màn và boss", "skills in 3 weapon families": "kỹ năng trong 3 hệ vũ khí", "tracked events, 29 KPIs": "event tracking, 29 KPI", "wireframed screens": "màn hình wireframe", "Play demo v2": "Chơi demo v2", "Studio titles": "Game ở các studio", "16 games across 11 studios. Tap a card for its store page.": "16 game ở 11 studio. Bấm vào thẻ để mở trang store.", "Tripsoft · 2021 · short project": "Tripsoft · 2021 · dự án ngắn", "Tofu · 2018 · short project": "Tofu · 2018 · dự án ngắn", "Hybrid-casual sim · Lead GD & PO": "Mô phỏng hybrid-casual · Lead GD & PO", "3D shoot 'em up · Lead GD": "Bắn máy bay 3D · Lead GD", "Web3 turn-based RPG · PO & GD": "RPG theo lượt Web3 · PO & GD", "Web3 troop-drop strategy · Mentor": "Chiến thuật thả quân Web3 · Mentor", "Web3 card tactics · Game Designer": "Chiến thuật thẻ bài Web3 · Game Designer", "3D racing · Game Designer": "Đua xe 3D · Game Designer", "3D parking · Game Designer": "Đỗ xe 3D · Game Designer", "PC puzzle adventure · GD & Tester": "Giải đố phiêu lưu PC · GD & Tester", "Tower defense · Game Designer": "Thủ thành · Game Designer", "Space shooter defense · Game Designer": "Bắn súng không gian · Game Designer", "Kids EdTech · Lead GD": "Giáo dục trẻ em · Lead GD", "Card RPG · GD & UI": "RPG thẻ bài · GD & UI", "Turn-based card RPG · Junior GD": "RPG thẻ bài theo lượt · Junior GD", "Monetization optimized, higher ROAS": "Tối ưu monetization, tăng ROAS", "MVP, project team of 6": "MVP, team dự án 6 người", "MVP, project team of 10": "MVP, team dự án 10 người", "New features and maps": "Tính năng và map mới", "Project team of 10": "Team dự án 10 người", "Project team of 20": "Team dự án 20 người", "5M+ downloads, profitable": "5M+ lượt tải, có lãi", "12M+ downloads, profitable": "12M+ lượt tải, có lãi", "Released on multiple platforms": "Phát hành đa nền tảng", "500K+ downloads, profitable": "500K+ lượt tải, có lãi", "1M+ downloads": "1M+ lượt tải", "10 educational games": "10 game giáo dục", "Delivered to partner": "Bàn giao cho đối tác", "Commercial success": "Thành công thương mại", "What I bring": "Tôi mang lại gì", "Product": "Sản phẩm", "Data": "Dữ liệu", "AI production": "Sản xuất bằng AI", "Core loop and meta progression": "Core loop và meta progression", "Systems and combat design": "Thiết kế hệ thống và chiến đấu", "Game economy and balancing": "Game economy và cân bằng", "Monetization: IAP, battle pass, offers, rewarded ads": "Monetization: IAP, battle pass, offer, rewarded ads", "LiveOps and level design": "LiveOps và level design", "Product vision and roadmap": "Tầm nhìn và lộ trình sản phẩm", "Backlog and prioritisation": "Backlog và ưu tiên hóa", "Market and competitor research": "Nghiên cứu thị trường và đối thủ", "Studio design QA process": "Quy trình QA thiết kế cho studio", "Leading and mentoring designers": "Dẫn dắt và mentor designer", "Firebase / GA4 tracking plans": "Kế hoạch tracking Firebase / GA4", "KPI design: retention, ARPDAU, LTV": "Thiết kế KPI: retention, ARPDAU, LTV", "Funnels and cohorts": "Funnel và cohort", "A/B test design with Remote Config": "Thiết kế A/B test với Remote Config", "Claude and Codex for code and data": "Claude và Codex cho code và dữ liệu", "AutoSprite for sprites and animation": "AutoSprite cho sprite và animation", "Rapid prototyping to playable builds": "Prototype nhanh tới bản chơi được", "Let's make the next one": "Cùng làm game tiếp theo", "Open to Lead Game Designer, Product Owner and Monetization / Economy Designer roles.": "Sẵn sàng cho các vị trí Lead Game Designer, Product Owner và Monetization / Economy Designer."};
+const nodes=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+for(let n;(n=w.nextNode());){const raw=n.nodeValue;const m=raw.match(/^(\s*(?:· )?)(.*?)(\s*)$/s);if(m&&VI[m[2]]!==undefined)nodes.push([n,raw,m[1]+VI[m[2]]+m[3]])}
+const btns=document.querySelectorAll(".lang button");
+const set=l=>{for(const [n,en,vi] of nodes)n.nodeValue=l==="vi"?vi:en;document.documentElement.lang=l;for(const b of btns)b.setAttribute("aria-pressed",b.dataset.l===l);try{localStorage.setItem("lp-lang",l)}catch(e){}window.dispatchEvent(new Event("resize"))};
+for(const b of btns)b.addEventListener("click",()=>set(b.dataset.l));
+let init=new URLSearchParams(location.search).get("lang");try{init=init||localStorage.getItem("lp-lang")}catch(e){}
+if(!init&&(navigator.language||"").toLowerCase().startsWith("vi"))init="vi";
+if(init==="vi")set("vi");
+}
+</script>
+</body>
+</html>
