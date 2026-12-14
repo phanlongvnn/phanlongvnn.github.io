@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Long Phan Portfolio</title>
+<title>Phan Trọng Long | Lead Game Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
 <style>
@@ -80,7 +80,7 @@ p{margin:0 0 12px;max-width:68ch}
 .btn.soon{background:transparent;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun);cursor:default}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .note{font-size:13px;color:#a79fa5;margin-top:10px}
-.titles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.titles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .card{background:var(--panel);border-radius:14px;padding:16px}
 .card small{display:block;color:var(--dim);font-size:13px;margin-bottom:4px}
 .card b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif;margin-bottom:6px}
@@ -105,6 +105,11 @@ footer .contact,footer .contact a{color:#fff;font-size:17px}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:600px){header.band{padding-top:64px}}
 .lang button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.bqart video{display:block;width:100%;aspect-ratio:16/9;background:#111;border-radius:12px}
+.bqart .ui img{object-fit:contain}
+#giang-son{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:800px){#giang-son{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.lang{position:absolute} #giang-son{scroll-margin-top:12px}}
 </style>
 </head>
 <body>
@@ -113,15 +118,15 @@ footer .contact,footer .contact a{color:#fff;font-size:17px}
   <div class="top">
     <div>
       <h1>Phan Trọng Long</h1>
-      <div class="role">Product Owner and Lead Game Designer</div>
-      <p>13 years of mobile game design, from kids' EdTech to action roguelikes. Core loops, economy, monetization, team lead. Now also building whole games with AI.</p>
+      <div class="role">Lead Game Designer</div>
+      <p>I design combat systems, game economies and monetization for mobile F2P games. I was the sole game designer on four titles with over a million downloads each.</p>
       <div class="contact"><span>Hanoi, Vietnam</span><a href="mailto:phantronglongvn@gmail.com">phantronglongvn@gmail.com</a><span>+84 336 544 016</span><a href="https://www.linkedin.com/in/long-phan-9ab08a3a4">LinkedIn</a></div>
     </div>
     <div class="nums">
       <div><b>13+</b><span>years in game design</span></div>
-      <div><b>23M+</b><span>downloads on titles I designed</span></div>
+      <div><b>23M+</b><span>downloads across those four games</span></div>
       <div><b>8</b><span>people managed directly, largest team</span></div>
-      <div><b>3</b><span>AI-built playable games, 2026</span></div>
+      <div><b>3</b><span>solo prototypes built with AI</span></div>
     </div>
   </div>
   <div class="career">
@@ -133,29 +138,38 @@ footer .contact,footer .contact a{color:#fff;font-size:17px}
   </div>
 </div></header>
 
+<section class="band"><div class="wrap">
+  <h2>Studio titles</h2>
+  <p>15 projects across 11 studios. Select a game to see more.</p>
+  <div class="titles" id="titles"></div>
+</div></section>
+
 <section class="band lab" id="ai"><div class="wrap">
   <h2>Games I built with AI, 2026</h2>
-  <p class="lead">Solo, with Claude, Codex and AutoSprite. All playable in a browser.</p>
+  <p class="lead">I built each first playable prototype in 1–2 weeks with Claude and Codex.</p>
+
+  <article class="game" id="giang-son">
+    <div class="bqart">
+      <video controls playsinline preload="none" poster="img/menu.png" src="giang-son.mp4" aria-label="Giang Sơn – Minh ước Bát Quốc"></video>
+      <div class="ui"><a href="img/phu.png"><img loading="lazy" src="img/phu.png" alt="Giang Sơn – Phủ"></a><a href="img/formation.png"><img loading="lazy" src="img/formation.png" alt="Giang Sơn – Đội hình"></a></div>
+      <p class="cap">Minh ước Bát Quốc · 00:54</p>
+    </div>
+    <div><span class="tag">PC</span><span class="tag">Auto-battler + club management</span>
+      <h3>Giang Sơn – Bát Quốc Tranh Hùng</h3>
+      <p>Build a fighting house, recruit and train fighters, then choose a formation and tactics for each 5v5 match. Manage a club through four league divisions.</p>
+      <div class="facts"><div><b>5v5</b><span>Auto-battler</span></div><div><b>32</b><span>clubs in a 4-tier league</span></div></div>
+      <div class="btns"><a class="btn" href="https://claude.ai/artifact/B5qojvCjJAJ7kdJRTmb71N">Play the PC build</a></div>
+    </div>
+  </article>
 
   <article class="game">
     <div class="shots"><img src="img/giangson-3.jpg" width="920" height="1800" alt="Giang Sơn start screen: map of six nations and leader cards"><img src="img/giangson-1.jpg" width="920" height="1800" alt="Giang Sơn setup: units on the 5 by 3 board, synergies and the shop"><img src="img/giangson-2.jpg" width="920" height="1800" alt="Giang Sơn battle: Đại Việt against Chiêm Thành with skills and damage numbers"></div>
     <div>
       <span class="tag">Auto-battler roguelike</span><span class="tag">Mobile web, HTML5</span>
-      <h3>Giang Sơn</h3>
+      <h3>Giang Sơn Mobile</h3>
       <p>Auto-chess run across six medieval Asian kingdoms. Merge units, pick edicts, fight ghost teams of other players.</p>
       <div class="facts"><div><b>96</b><span>units, 16 per nation</span></div><div><b>13</b><span>synergies + 7 formations</span></div><div><b>27</b><span>edicts (relics)</span></div><div><b>18</b><span>leaders</span></div></div>
       <div class="btns"><a class="btn" href="https://claude.ai/artifact/ABM3sKRjap15hfwj6uVeDK">Play Giang Sơn</a></div>
-    </div>
-  </article>
-
-  <article class="game">
-    <div class="bqart"><img class="hero" src="img/bq-arena.jpg" width="1672" height="941" alt="Bát Quốc Tranh Hùng concept art: fighters of eight nations in the tournament arena"><div class="ui"><img src="img/bq-battle.jpg" width="1607" height="837" alt="In-game auto-battle: two teams of five fighters clash in the arena while the squad picks targets by tactic"><img src="img/bq-ui-phu.jpg" width="1366" height="768" alt="In-game PC layout: the Long Vân house hub with buildings, next match and news"></div><p class="cap">Concept art, an in-game auto-battle and the house hub (PC layout).</p></div>
-    <div>
-      <span class="tag">Auto-battler + club management</span><span class="tag">PC and mobile layouts</span>
-      <h3>Bát Quốc Tranh Hùng</h3>
-      <p>Auto-battler of 6 Southeast Asian nations with a club-management layer: run a fighters' house through 4-tier league seasons, sign and train fighters, then send them into auto-battles.</p>
-      <div class="facts"><div><b>96</b><span>units, 6 nations</span></div><div><b>32</b><span>clubs in a 4-tier league</span></div><div><b>49</b><span>fighter perks</span></div><div><b>27</b><span>royal edicts</span></div></div>
-      <div class="btns"><span class="btn soon" aria-disabled="true">Coming soon</span></div>
     </div>
   </article>
 
@@ -165,31 +179,25 @@ footer .contact,footer .contact a{color:#fff;font-size:17px}
       <span class="tag">Idle RPG</span><span class="tag">Mobile portrait, HTML5 demo</span>
       <h3>SKYNET 2046</h3>
       <p>Sci-fi idle RPG: fight through 21 robot-held stages, seize the time gate, rebirth and go again.</p>
-      <div class="facts"><div><b>21</b><span>stages and bosses</span></div><div><b>34</b><span>skills in 3 weapon families</span></div><div><b>75</b><span>tracked events, 29 KPIs</span></div><div><b>32</b><span>wireframed screens</span></div></div>
+      <div class="facts"><div><b>21</b><span>stages and bosses</span></div><div><b>34</b><span>skills in 3 weapon families</span></div><div><b>75</b><span>planned events, 29 KPIs</span></div><div><b>32</b><span>wireframed screens</span></div></div>
       <div class="btns"><a class="btn" href="https://claude.ai/artifact/JxtkdkCEUKgSyha3gdkZXU">Play demo v2</a></div>
     </div>
   </article>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Studio titles</h2>
-  <p>16 games across 11 studios. Tap a card for its store page.</p>
-  <div class="titles" id="titles"></div>
 </div></section>
 
 <section class="band" style="background:var(--panel)"><div class="wrap">
   <h2>What I bring</h2>
   <div class="skills">
     <div><h3>Game design</h3><ul><li>Core loop and meta progression</li><li>Systems and combat design</li><li>Game economy and balancing</li><li>Monetization: IAP, battle pass, offers, rewarded ads</li><li>LiveOps and level design</li></ul></div>
-    <div><h3>Product</h3><ul><li>Product vision and roadmap</li><li>Backlog and prioritisation</li><li>Market and competitor research</li><li>Studio design QA process</li><li>Leading and mentoring designers</li></ul></div>
+    <div><h3>Product</h3><ul><li>Product vision and roadmap</li><li>Backlog and prioritisation</li><li>Market research with Sensor Tower, AppMagic and GameRefinery</li><li>Studio design QA process</li><li>Leading and mentoring designers</li></ul></div>
     <div><h3>Data</h3><ul><li>Firebase / GA4 tracking plans</li><li>KPI design: retention, ARPDAU, LTV</li><li>Funnels and cohorts</li><li>A/B test design with Remote Config</li></ul></div>
-    <div><h3>AI production</h3><ul><li>Claude and Codex for code and data</li><li>AutoSprite for sprites and animation</li><li>HTML5, JavaScript, Canvas, PixiJS</li><li>Rapid prototyping to playable builds</li></ul></div>
+    <div><h3>AI production</h3><ul><li>Claude and Codex for code and data</li><li>HTML5, JavaScript, Canvas, PixiJS</li><li>Rapid prototyping to playable builds</li></ul></div>
   </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <h2>Let's make the next one</h2>
-  <p>Open to Lead Game Designer, Product Owner and Monetization / Economy Designer roles.</p>
+  <p>I’m looking for a Lead Game Designer role in mobile F2P.</p>
   <div class="contact"><a href="mailto:phantronglongvn@gmail.com">phantronglongvn@gmail.com</a><span>+84 336 544 016</span><a href="https://www.linkedin.com/in/long-phan-9ab08a3a4">linkedin.com/in/long-phan-9ab08a3a4</a></div>
 </footer>
 
@@ -205,7 +213,7 @@ const jobs=[
  {c:"The Minder",n:"Minder",r:"Product Owner & GD (part-time)",s:2022.25,e:2022.67,k:"p",t:"04/22–09/22",lane:2},
  {c:"Archer Game Studio",n:"Archer",r:"Lead Game Designer",s:2022.33,e:2024.42,k:"l",t:"05/22–06/24"},
  {c:"Sava Game Studio",n:"Sava",r:"Product Owner & Lead GD",s:2024.42,e:2025.75,k:"p",t:"06/24–10/25"},
- {c:"Inwave Global",n:"Inwave",r:"Lead Game Designer",s:2026.17,e:2026.95,k:"l",t:"03/26–now"},
+ {c:"Inwave Global",n:"Inwave",r:"Lead Game Designer",s:2026.33,e:2026.91,k:"l",t:"05/26–11/26"},
  {c:"Independent",n:"AI games",r:"AI game production",s:2026.83,e:2026.95,k:"a",t:"11/26–now",lane:2}
 ];
 const col={d:"var(--jade)",l:"var(--red)",p:"var(--sun)",a:"var(--deep)"};
@@ -221,19 +229,18 @@ const ro=new ResizeObserver(drawTicks);ro.observe(tk);
 document.getElementById("jobs").innerHTML=jobs.slice().reverse().map(j=>`<div><i style="background:${col[j.k]}"></i><time>${j.t}</time><span><b>${j.c}</b> · ${j.r}</span></div>`).join("");
 
 const titles=[
- ["Inwave · 2026","Epic Trio: Roguelike Clash","Action roguelike · Lead GD","Monetization optimized, higher ROAS","https://play.google.com/store/apps/details?id=com.inwave.herobase"],
- ["Sava · 2025","Dino Era","Hybrid-casual sim · Lead GD & PO","MVP, project team of 6","https://play.google.com/store/apps/details?id=com.SAVA.Dino"],
- ["Archer · 2023","Sky Heroes","3D shoot 'em up · Lead GD","MVP, project team of 10","https://apkpure.com/vn/sky-heroes-airplane-shooting/com.archer.sky.heroes.airplane.shooting"],
+ ["Inwave · 2026","Epic Trio: Roguelike Clash","Action roguelike · Lead GD","Sole designer on a team of 20. Reworked IAP and rewarded ads to improve ROAS and LTV.","https://play.google.com/store/apps/details?id=com.inwave.herobase"],
+ ["Sava · 2025","Dino Era","Hybrid-casual sim · Lead GD & PO","Led design from concept to MVP release with a team of 6.","https://play.google.com/store/apps/details?id=com.SAVA.Dino"],
+ ["Archer · 2023","Sky Heroes","3D shoot 'em up · Lead GD","Built the team from scratch. Shipped with a team of 10. D1 retention reached 32%.","https://apkpure.com/vn/sky-heroes-airplane-shooting/com.archer.sky.heroes.airplane.shooting"],
  ["The Minder · 2022","Planet Sandbox","Web3 sandbox FPS · Product Owner","New features and maps","https://planetsandbox.io/"],
  ["Skymare · 2022","Plant Exodus","Web3 turn-based RPG · PO & GD","Project team of 10","https://playtoearn.com/blockchaingame/plant-exodus"],
- ["Skymare · 2022","Ookeenga","Web3 troop-drop strategy · Mentor","Project team of 20","https://blogtienao.com/ookeenga-okg-coin/"],
  ["Skymare · 2021","Step Hero","Web3 card tactics · Game Designer","Project team of 10","https://www.p2e.game/game/stephero"],
- ["Yogame · 2021","Stick Fighter: Battle Royale","Hybrid-casual action · Game Designer","5M+ downloads, profitable","https://play.google.com/store/apps/details?id=com.os.falcon.yogame.stickfighter"],
- ["Tripsoft · 2021 · short project","Mega Ramp Car","3D racing · Game Designer","12M+ downloads, profitable","https://appmagic.rocks/google-play/mega-ramp-car-super-car-game/com.top.mega.ramp.car.stunt.game3d?infoCountry=JP"],
- ["Tripsoft · 2021 · short project","Real Car Parking: Drive School","3D parking · Game Designer","5M+ downloads, profitable","https://appmagic.rocks/google-play/real-car-parking-drive-school/com.top.real.car.parking.game3d.simulator?infoCountry=JP"],
+ ["Yogame · 2021","Stick Fighter: Battle Royale","Hybrid-casual action · Sole Game Designer","5M+ downloads, profitable","https://play.google.com/store/apps/details?id=com.os.falcon.yogame.stickfighter"],
+ ["Tripsoft · 2021 · short project","Mega Ramp Car","3D racing · Sole Game Designer","12M+ downloads, profitable","https://appmagic.rocks/google-play/mega-ramp-car-super-car-game/com.top.mega.ramp.car.stunt.game3d?infoCountry=JP"],
+ ["Tripsoft · 2021 · short project","Real Car Parking: Drive School","3D parking · Sole Game Designer","5M+ downloads, profitable","https://appmagic.rocks/google-play/real-car-parking-drive-school/com.top.real.car.parking.game3d.simulator?infoCountry=JP"],
  ["Kyx · 2020 · freelance","Hoa","PC puzzle adventure · GD & Tester","Released on multiple platforms","https://www.hoathegame.com/"],
  ["Redantz · 2019","Zombie Defense Z","Tower defense · Game Designer","500K+ downloads, profitable","https://play.google.com/store/apps/details?id=com.redantz.game.zdef"],
- ["Tofu · 2018 · short project","Galaxy Gunner","Space shooter defense · Game Designer","1M+ downloads","https://2game.vn/galaxy-gunner-adventure-game-giai-tri-chat-luong-cho-phep-nguoi-choi-xa-dan-thoa-thich-post167954.html"],
+ ["Tofu · 2018 · short project","Galaxy Gunner","Space shooter defense · Sole Game Designer","1M+ downloads","https://2game.vn/galaxy-gunner-adventure-game-giai-tri-chat-luong-cho-phep-nguoi-choi-xa-dan-thoa-thich-post167954.html"],
  ["Kyx · 2015–17","Vkids","Kids EdTech · Lead GD","10 educational games","https://vkidsapp.com/"],
  ["Digiwave · 2014","Thiên Hạ Vô Địch","Card RPG · GD & UI","Delivered to partner","https://gamek.vn/mobile-social/thien-ha-vo-dich-game-thuan-viet-dam-chat-vo-hiep-20160119163235825.chn"],
  ["Digiwave · 2013","Siêu Nhân Đại Chiến","Turn-based card RPG · Junior GD","Commercial success","https://gamek.vn/sieu-nhan-dai-chien.htm"]
@@ -244,7 +251,7 @@ document.getElementById("titles").innerHTML=titles.map(t=>`<a class="card" href=
 </script>
 <script>
 {
-const VI={"Product Owner and Lead Game Designer": "Product Owner và Lead Game Designer", "13 years of mobile game design, from kids' EdTech to action roguelikes. Core loops, economy, monetization, team lead. Now also building whole games with AI.": "13 năm thiết kế game mobile, từ game giáo dục cho trẻ em tới action roguelike. Core loop, economy, monetization, dẫn dắt team. Giờ còn tự làm trọn vẹn game bằng AI.", "Hanoi, Vietnam": "Hà Nội, Việt Nam", "years in game design": "năm làm game design", "downloads on titles I designed": "lượt tải các game tôi thiết kế", "people managed directly, largest team": "người, team lớn nhất quản lý trực tiếp", "AI-built playable games, 2026": "game chơi được làm bằng AI, 2026", "AI game production": "Sản xuất game bằng AI", "Product Owner & GD (part-time)": "Product Owner & GD (part-time)", "Independent": "Độc lập", "AI games": "Game AI", "03/26–now": "03/26–nay", "11/26–now": "11/26–nay", "Games I built with AI, 2026": "Game tôi làm bằng AI, 2026", "Solo, with Claude, Codex and AutoSprite. All playable in a browser.": "Làm một mình với Claude, Codex và AutoSprite. Tất cả chơi được ngay trên trình duyệt.", "Mobile web, HTML5": "Web mobile, HTML5", "Auto-battler + club management": "Auto-battler + quản lý CLB", "PC and mobile layouts": "Giao diện PC và mobile", "Mobile portrait, HTML5 demo": "Mobile màn dọc, demo HTML5", "Auto-chess run across six medieval Asian kingdoms. Merge units, pick edicts, fight ghost teams of other players.": "Auto-chess xuyên sáu vương quốc châu Á thời trung cổ. Ghép quân, chọn chiếu chỉ, đấu với đội hình ghost của người chơi khác.", "units, 16 per nation": "đơn vị, 16 mỗi nước", "synergies + 7 formations": "tộc hệ + 7 trận hình", "edicts (relics)": "chiếu chỉ (relic)", "leaders": "thủ lĩnh", "Play Giang Sơn": "Chơi Giang Sơn", "Concept art, an in-game auto-battle and the house hub (PC layout).": "Concept art, trận auto-battle trong game và màn hình nhà võ (giao diện PC).", "Auto-battler of 6 Southeast Asian nations with a club-management layer: run a fighters' house through 4-tier league seasons, sign and train fighters, then send them into auto-battles.": "Auto-battler sáu nước Đông Nam Á kèm lớp quản lý CLB: điều hành một nhà võ qua các mùa giải 4 hạng, chiêu mộ và huấn luyện võ sĩ, rồi đưa họ vào trận auto-battle.", "units, 6 nations": "đơn vị, 6 nước", "clubs in a 4-tier league": "CLB trong giải 4 hạng", "fighter perks": "đặc tính võ sĩ", "royal edicts": "chiếu chỉ", "Coming soon": "Sắp ra mắt", "Sci-fi idle RPG: fight through 21 robot-held stages, seize the time gate, rebirth and go again.": "Idle RPG khoa học viễn tưởng: đánh qua 21 màn do robot chiếm giữ, giành cổng thời gian, rebirth và chơi lại.", "stages and bosses": "màn và boss", "skills in 3 weapon families": "kỹ năng trong 3 hệ vũ khí", "tracked events, 29 KPIs": "event tracking, 29 KPI", "wireframed screens": "màn hình wireframe", "Play demo v2": "Chơi demo v2", "Studio titles": "Game ở các studio", "16 games across 11 studios. Tap a card for its store page.": "16 game ở 11 studio. Bấm vào thẻ để mở trang store.", "Tripsoft · 2021 · short project": "Tripsoft · 2021 · dự án ngắn", "Tofu · 2018 · short project": "Tofu · 2018 · dự án ngắn", "Hybrid-casual sim · Lead GD & PO": "Mô phỏng hybrid-casual · Lead GD & PO", "3D shoot 'em up · Lead GD": "Bắn máy bay 3D · Lead GD", "Web3 turn-based RPG · PO & GD": "RPG theo lượt Web3 · PO & GD", "Web3 troop-drop strategy · Mentor": "Chiến thuật thả quân Web3 · Mentor", "Web3 card tactics · Game Designer": "Chiến thuật thẻ bài Web3 · Game Designer", "3D racing · Game Designer": "Đua xe 3D · Game Designer", "3D parking · Game Designer": "Đỗ xe 3D · Game Designer", "PC puzzle adventure · GD & Tester": "Giải đố phiêu lưu PC · GD & Tester", "Tower defense · Game Designer": "Thủ thành · Game Designer", "Space shooter defense · Game Designer": "Bắn súng không gian · Game Designer", "Kids EdTech · Lead GD": "Giáo dục trẻ em · Lead GD", "Card RPG · GD & UI": "RPG thẻ bài · GD & UI", "Turn-based card RPG · Junior GD": "RPG thẻ bài theo lượt · Junior GD", "Monetization optimized, higher ROAS": "Tối ưu monetization, tăng ROAS", "MVP, project team of 6": "MVP, team dự án 6 người", "MVP, project team of 10": "MVP, team dự án 10 người", "New features and maps": "Tính năng và map mới", "Project team of 10": "Team dự án 10 người", "Project team of 20": "Team dự án 20 người", "5M+ downloads, profitable": "5M+ lượt tải, có lãi", "12M+ downloads, profitable": "12M+ lượt tải, có lãi", "Released on multiple platforms": "Phát hành đa nền tảng", "500K+ downloads, profitable": "500K+ lượt tải, có lãi", "1M+ downloads": "1M+ lượt tải", "10 educational games": "10 game giáo dục", "Delivered to partner": "Bàn giao cho đối tác", "Commercial success": "Thành công thương mại", "What I bring": "Tôi mang lại gì", "Product": "Sản phẩm", "Data": "Dữ liệu", "AI production": "Sản xuất bằng AI", "Core loop and meta progression": "Core loop và meta progression", "Systems and combat design": "Thiết kế hệ thống và chiến đấu", "Game economy and balancing": "Game economy và cân bằng", "Monetization: IAP, battle pass, offers, rewarded ads": "Monetization: IAP, battle pass, offer, rewarded ads", "LiveOps and level design": "LiveOps và level design", "Product vision and roadmap": "Tầm nhìn và lộ trình sản phẩm", "Backlog and prioritisation": "Backlog và ưu tiên hóa", "Market and competitor research": "Nghiên cứu thị trường và đối thủ", "Studio design QA process": "Quy trình QA thiết kế cho studio", "Leading and mentoring designers": "Dẫn dắt và mentor designer", "Firebase / GA4 tracking plans": "Kế hoạch tracking Firebase / GA4", "KPI design: retention, ARPDAU, LTV": "Thiết kế KPI: retention, ARPDAU, LTV", "Funnels and cohorts": "Funnel và cohort", "A/B test design with Remote Config": "Thiết kế A/B test với Remote Config", "Claude and Codex for code and data": "Claude và Codex cho code và dữ liệu", "AutoSprite for sprites and animation": "AutoSprite cho sprite và animation", "Rapid prototyping to playable builds": "Prototype nhanh tới bản chơi được", "Let's make the next one": "Cùng làm game tiếp theo", "Open to Lead Game Designer, Product Owner and Monetization / Economy Designer roles.": "Sẵn sàng cho các vị trí Lead Game Designer, Product Owner và Monetization / Economy Designer."};
+const VI={"Hanoi, Vietnam": "Hà Nội, Việt Nam", "years in game design": "năm làm game design", "people managed directly, largest team": "người, team lớn nhất quản lý trực tiếp", "AI game production": "Sản xuất game bằng AI", "Product Owner & GD (part-time)": "Product Owner & GD (part-time)", "Independent": "Độc lập", "AI games": "Game AI", "11/26–now": "11/26–nay", "Games I built with AI, 2026": "Game tôi làm bằng AI, 2026", "Mobile web, HTML5": "Web mobile, HTML5", "Auto-battler + club management": "Auto-battler + quản lý CLB", "PC and mobile layouts": "Giao diện PC và mobile", "Mobile portrait, HTML5 demo": "Mobile màn dọc, demo HTML5", "Auto-chess run across six medieval Asian kingdoms. Merge units, pick edicts, fight ghost teams of other players.": "Auto-chess xuyên sáu vương quốc châu Á thời trung cổ. Ghép quân, chọn chiếu chỉ, đấu với đội hình ghost của người chơi khác.", "units, 16 per nation": "đơn vị, 16 mỗi nước", "synergies + 7 formations": "tộc hệ + 7 trận hình", "edicts (relics)": "chiếu chỉ (relic)", "leaders": "thủ lĩnh", "Play Giang Sơn": "Chơi Giang Sơn", "Concept art, an in-game auto-battle and the house hub (PC layout).": "Concept art, trận auto-battle trong game và màn hình nhà võ (giao diện PC).", "Auto-battler of 6 Southeast Asian nations with a club-management layer: run a fighters' house through 4-tier league seasons, sign and train fighters, then send them into auto-battles.": "Auto-battler sáu nước Đông Nam Á kèm lớp quản lý CLB: điều hành một nhà võ qua các mùa giải 4 hạng, chiêu mộ và huấn luyện võ sĩ, rồi đưa họ vào trận auto-battle.", "units, 6 nations": "đơn vị, 6 nước", "clubs in a 4-tier league": "CLB trong giải 4 hạng", "fighter perks": "đặc tính võ sĩ", "royal edicts": "chiếu chỉ", "Coming soon": "Sắp ra mắt", "Sci-fi idle RPG: fight through 21 robot-held stages, seize the time gate, rebirth and go again.": "Idle RPG khoa học viễn tưởng: đánh qua 21 màn do robot chiếm giữ, giành cổng thời gian, rebirth và chơi lại.", "stages and bosses": "màn và boss", "skills in 3 weapon families": "kỹ năng trong 3 hệ vũ khí", "wireframed screens": "màn hình wireframe", "Play demo v2": "Chơi demo v2", "Studio titles": "Game ở các studio", "Tripsoft · 2021 · short project": "Tripsoft · 2021 · dự án ngắn", "Tofu · 2018 · short project": "Tofu · 2018 · dự án ngắn", "Hybrid-casual sim · Lead GD & PO": "Mô phỏng hybrid-casual · Lead GD & PO", "3D shoot 'em up · Lead GD": "Bắn máy bay 3D · Lead GD", "Web3 turn-based RPG · PO & GD": "RPG theo lượt Web3 · PO & GD", "Web3 card tactics · Game Designer": "Chiến thuật thẻ bài Web3 · Game Designer", "PC puzzle adventure · GD & Tester": "Giải đố phiêu lưu PC · GD & Tester", "Tower defense · Game Designer": "Thủ thành · Game Designer", "Kids EdTech · Lead GD": "Giáo dục trẻ em · Lead GD", "Card RPG · GD & UI": "RPG thẻ bài · GD & UI", "Turn-based card RPG · Junior GD": "RPG thẻ bài theo lượt · Junior GD", "New features and maps": "Tính năng và map mới", "Project team of 10": "Team dự án 10 người", "5M+ downloads, profitable": "5M+ lượt tải, có lãi", "12M+ downloads, profitable": "12M+ lượt tải, có lãi", "Released on multiple platforms": "Phát hành đa nền tảng", "500K+ downloads, profitable": "500K+ lượt tải, có lãi", "1M+ downloads": "1M+ lượt tải", "10 educational games": "10 game giáo dục", "Delivered to partner": "Bàn giao cho đối tác", "Commercial success": "Thành công thương mại", "What I bring": "Tôi mang lại gì", "Product": "Sản phẩm", "Data": "Dữ liệu", "AI production": "Sản xuất bằng AI", "Core loop and meta progression": "Core loop và meta progression", "Systems and combat design": "Thiết kế hệ thống và chiến đấu", "Game economy and balancing": "Game economy và cân bằng", "Monetization: IAP, battle pass, offers, rewarded ads": "Monetization: IAP, battle pass, offer, rewarded ads", "LiveOps and level design": "LiveOps và level design", "Product vision and roadmap": "Tầm nhìn và lộ trình sản phẩm", "Backlog and prioritisation": "Backlog và ưu tiên hóa", "Studio design QA process": "Quy trình QA thiết kế cho studio", "Leading and mentoring designers": "Dẫn dắt và mentor designer", "Firebase / GA4 tracking plans": "Kế hoạch tracking Firebase / GA4", "KPI design: retention, ARPDAU, LTV": "Thiết kế KPI: retention, ARPDAU, LTV", "Funnels and cohorts": "Funnel và cohort", "A/B test design with Remote Config": "Thiết kế A/B test với Remote Config", "Claude and Codex for code and data": "Claude và Codex cho code và dữ liệu", "Rapid prototyping to playable builds": "Prototype nhanh tới bản chơi được", "Let's make the next one": "Cùng làm game tiếp theo", "I design combat systems, game economies and monetization for mobile F2P games. I was the sole game designer on four titles with over a million downloads each.": "Tôi thiết kế hệ thống chiến đấu, kinh tế game và monetization cho game mobile F2P. Tôi là game designer duy nhất trên 4 tựa game đạt từ một triệu lượt tải mỗi game.", "downloads across those four games": "lượt tải của 4 game trên", "solo prototypes built with AI": "prototype tự phát triển với AI", "I built each first playable prototype in 1–2 weeks with Claude and Codex.": "Tôi tự phát triển từng game với Claude và Codex. Từ ý tưởng đến bản chơi thử đầu tiên mất 1–2 tuần cho mỗi game.", "Market research with Sensor Tower, AppMagic and GameRefinery": "Nghiên cứu thị trường với Sensor Tower, AppMagic và GameRefinery", "15 projects across 11 studios. Select a game to see more.": "15 dự án tại 11 studio. Chọn từng game để xem thêm.", "Sole designer on a team of 20. Reworked IAP and rewarded ads to improve ROAS and LTV.": "GD duy nhất trong đội 20 người. Tối ưu IAP và quảng cáo có thưởng, cải thiện ROAS và LTV.", "Led design from concept to MVP release with a team of 6.": "Dẫn dắt thiết kế từ ý tưởng đến phát hành MVP cùng đội 6 người.", "Built the team from scratch. Shipped with a team of 10. D1 retention reached 32%.": "Xây dựng đội ngũ từ đầu. Cùng đội 10 người phát hành game, đạt D1 retention 32%.", "Hybrid-casual action · Sole Game Designer": "Hybrid-casual action · GD duy nhất", "3D racing · Sole Game Designer": "Đua xe 3D · GD duy nhất", "3D parking · Sole Game Designer": "Đỗ xe 3D · GD duy nhất", "Space shooter defense · Sole Game Designer": "Bắn súng không gian · GD duy nhất", "planned events, 29 KPIs": "sự kiện trong kế hoạch đo lường, 29 KPI", "I’m looking for a Lead Game Designer role in mobile F2P.": "Tôi đang tìm vị trí Lead Game Designer cho các dự án game mobile F2P.", "Build a fighting house, recruit and train fighters, then choose a formation and tactics for each 5v5 match. Manage a club through four league divisions.": "Điều hành một phủ, chiêu mộ và huấn luyện võ sĩ. Chọn đội hình và chiến thuật cho từng trận 5v5, dẫn dắt đội qua các mùa giải với 4 hạng đấu.", "Play the PC build": "Chơi thử bản PC"};
 const nodes=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
 for(let n;(n=w.nextNode());){const raw=n.nodeValue;const m=raw.match(/^(\s*(?:· )?)(.*?)(\s*)$/s);if(m&&VI[m[2]]!==undefined)nodes.push([n,raw,m[1]+VI[m[2]]+m[3]])}
 const btns=document.querySelectorAll(".lang button");
