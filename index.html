@@ -68,7 +68,6 @@ p{margin:0 0 12px;max-width:68ch}
 .bqart .ui img{aspect-ratio:16/9;object-fit:cover}
 .bqart .row img{aspect-ratio:16/9;object-fit:cover}
 .bqart .cap{font-size:13px;color:#a79fa5;margin:8px 0 0}
-@media(max-width:600px){.bqart .ui{grid-template-columns:minmax(0,1fr)}}
 .shots.bq{grid-template-columns:minmax(0,3.13fr) minmax(0,1fr)}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;background:#ffffff1a;color:#f3eee6;margin:0 6px 8px 0}
 .game p{color:#d9d0d6}
@@ -112,12 +111,16 @@ footer .contact,footer .contact a{color:#fff;font-size:17px}
 .bqart video{display:block;width:100%;aspect-ratio:16/9;background:#111;border-radius:12px}
 .bqart .ui img{object-fit:contain}
 #giang-son{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(min-width:801px){
+  #giang-son .bqart{display:contents}
+  #giang-son .ui{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+}
 @media(max-width:800px){#giang-son{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.lang{position:absolute} #giang-son{scroll-margin-top:12px}}
 .release-status{color:var(--sun);font-weight:700}
 #van-son .shots{grid-template-columns:1.125fr 1fr 1fr}
-#van-son .shots a{position:relative;border-radius:12px;cursor:zoom-in}
-#van-son .shots a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#van-son .shots a,#giang-son .bqart a{position:relative;border-radius:12px;cursor:zoom-in}
+#van-son .shots a:focus-visible,#giang-son .bqart a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 #van-son .shots .trailer{cursor:pointer}
 .trailer::after{content:"";position:absolute;inset:0;margin:auto;width:clamp(44px,4vw,60px);aspect-ratio:1;border-radius:50%;background:#171320d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 2L22 12L6 22Z'/%3E%3C/svg%3E") 52% center/46% no-repeat;box-shadow:0 0 0 2px #fffc}
 .trailer:hover::after{background-color:#171320}
@@ -190,9 +193,16 @@ footer .contact,footer .contact a{color:#fff;font-size:17px}
 
   <article class="game" id="giang-son">
     <div class="bqart">
-      <video controls playsinline preload="none" poster="img/phu-video.jpg" src="giang-son-phu.mp4" aria-label="Giang Sơn – Phủ Long Vân"></video>
-      <div class="ui"><a href="img/phu-2026-12.jpg"><img loading="lazy" src="img/phu-2026-12.jpg" alt="Giang Sơn – Phủ"></a><a href="img/doi-hinh-2026-12.jpg"><img loading="lazy" src="img/doi-hinh-2026-12.jpg" alt="Giang Sơn – Đội hình"></a></div>
-      <p class="cap">Phủ Long Vân · 00:32</p>
+      <div>
+        <video controls playsinline preload="none" poster="img/gs-phu-20261227.webp" src="giang-son-phu.mp4" aria-label="Giang Sơn – Phủ Long Vân"></video>
+        <p class="cap"><a href="img/gs-phu-20261227.webp">Phủ Long Vân</a> · 00:32</p>
+      </div>
+      <div class="ui">
+        <a href="img/gs-doi-hinh-20261227.webp"><img loading="lazy" src="img/gs-doi-hinh-20261227.webp" width="1920" height="1080" alt="Giang Sơn – Five-fighter formation and reserves" data-vi="Giang Sơn – Đội hình năm đấu sĩ và hàng dự bị"></a>
+        <a href="img/gs-5v5-20261227.webp"><img loading="lazy" src="img/gs-5v5-20261227.webp" width="1440" height="810" alt="Giang Sơn – Long Vân versus Phú Xuân in a 5v5 league match" data-vi="Giang Sơn – Long Vân gặp Phú Xuân trong trận 5v5 vòng tròn"></a>
+        <a href="img/gs-cho-20261227.webp"><img loading="lazy" src="img/gs-cho-20261227.webp" width="1920" height="1080" alt="Giang Sơn – Scouting a new fighter at the recruitment market" data-vi="Giang Sơn – Xem hồ sơ đấu sĩ ở Chợ chiêu mộ"></a>
+        <a href="img/gs-van-du-20261227.webp"><img loading="lazy" src="img/gs-van-du-20261227.webp" width="1920" height="1080" alt="Giang Sơn – Planning a journey to Vân Đồn" data-vi="Giang Sơn – Chọn người đến Vân Đồn trên bản đồ Vân Du"></a>
+      </div>
     </div>
     <div><span class="tag">PC</span><span class="tag">Auto-battler + club management</span>
       <h3>Giang Sơn – Bát Quốc Tranh Hùng</h3>
@@ -302,10 +312,10 @@ Object.assign(VI,{
   "Watch trailer · 00:30":"Xem trailer · 00:30"
 });
 const viewer=document.getElementById("van-son-view");
-const stills=document.querySelectorAll("#van-son img[data-vi]");
+const stills=document.querySelectorAll("#van-son img[data-vi], #giang-son img[data-vi]");
 for(const img of stills)img.dataset.en=img.alt;
 if(viewer.showModal){
-  for(const link of document.querySelectorAll("#van-son a")){
+  for(const link of document.querySelectorAll("#van-son a, #giang-son .bqart a")){
     link.setAttribute("aria-haspopup","dialog");
     link.addEventListener("click",e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -317,7 +327,8 @@ if(viewer.showModal){
         media.playsInline=true;
         media.poster="img/van-son.jpg";
         media.setAttribute("aria-label","Vân Sơn · Trailer");
-      }else media.alt=link.querySelector("img").alt;
+      }else media.alt=link.querySelector("img")?.alt||link.textContent.trim();
+      viewer.setAttribute("aria-label",movie?"Vân Sơn":media.alt);
       media.src=link.href;
       viewer.prepend(media);
       viewer.showModal();
