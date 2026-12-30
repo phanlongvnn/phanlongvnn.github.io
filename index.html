@@ -136,7 +136,32 @@ footer .contact,footer .contact a{color:#fff;font-size:17px}
 .jump a::after,.workflow-more a::after{content:" ↓"}.jump a:hover,.workflow-more a:hover{text-decoration-color:var(--red)}
 #workflow{background:var(--panel)}
 .kicker{color:light-dark(#086e5f,#63cabb);text-transform:uppercase;font-size:13px;font-weight:700;letter-spacing:.1em;margin-bottom:10px}
-#workflow .intro{font-size:17px;max-width:85ch}
+#workflow .intro{max-width:none;margin-bottom:24px}
+.production{display:grid;grid-template-columns:1fr 1.03fr;align-items:start;gap:clamp(24px,4vw,58px)}
+.pipeline{margin:0 0 16px;font-size:15px}
+.pipeline div{display:grid;grid-template-columns:8.6em 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pipeline div:first-child{border-top:3px solid var(--jade)}
+.pipeline dt{font-weight:700}
+.pipeline dd{margin:0;color:var(--dim);text-wrap:pretty}
+#thien-kieu{border-radius:14px;background:var(--deep);color:#fff;overflow:hidden;padding:0 0 16px}
+.tk-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:16px 20px 0}
+.tk-title span{color:#f6ca60;font-size:13px;font-weight:700}
+#thien-kieu p{font-size:14px;margin:6px 20px 0;color:#dfd8df;max-width:none}
+#thien-kieu p b{white-space:nowrap;color:#fff}
+.tk-media{position:relative;background:black}
+.tk-media video{display:block;width:100%;aspect-ratio:16/9}
+.tk-media button{position:absolute;inset:0;margin:auto;cursor:pointer;height:58px;width:58px;border-radius:50%;color:white;background:#111321cc;border:2px solid #fff;padding:2px 0 0 4px}
+.tk-media button:hover,.tk-media button:focus-visible{color:var(--sun);outline:3px solid var(--sun)}
+.featured-link a{color:var(--sun);text-underline-offset:3px}
+#production-example .steps{color:white}
+#production-example .steps h3 b{color:#8ae2c1}
+#production-example .report{background:#342e40}
+#van-son{row-gap:10px}
+#production-example{margin-top:14px;border-block:1px solid #ffffff35}
+@media(max-width:1050px){.pipeline div{grid-template-columns:7.6em 1fr;padding:8px 0}}
+@media(max-width:900px){.production{grid-template-columns:1fr}.pipeline div{grid-template-columns:9em 1fr}#thien-kieu{max-width:720px;width:100%;margin:auto}}
+@media(max-width:540px){.pipeline{font-size:14px}.pipeline div{grid-template-columns:6.8em 1fr;gap:9px}.tk-title{padding:14px 14px 0}#thien-kieu p{margin-inline:14px}.tk-media button{height:46px;width:46px}}
+
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:26px 0 22px}
 .steps h3{margin:16px 0 10px;font-size:clamp(22px,2vw,26px)}
 .steps h3 b{font:700 15px/1 "Be Vietnam Pro",sans-serif;color:light-dark(#086e5f,#63cabb);margin-right:10px;vertical-align:3px}
@@ -151,9 +176,6 @@ a.sample:after{content:"⤢";position:absolute;bottom:10px;right:10px;text-align
 .report div+div{border-top:1px solid #ffffff38}
 .report b,.report strong{flex:none}.report b{color:var(--sun);font:800 clamp(24px,2.1vw,32px)/1.1 "Baloo 2",sans-serif}
 .report strong{color:#8ae2c1}
-.value{border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start}
-.value h3{font-size:24px}
-.value p{max-width:none}
 .workflow-more{display:flex;gap:12px 22px;flex-wrap:wrap;font-size:15px}
 #van-son .note{color:#cfc6cc;margin-bottom:0}
 #van-son details{grid-column:1/-1}
@@ -167,9 +189,9 @@ a.sample:after{content:"⤢";position:absolute;bottom:10px;right:10px;text-align
 #van-son-view:has(.pager:not([hidden])) img{max-height:calc(90vh - 56px);max-height:calc(90dvh - 56px)}
 @media(max-width:1050px){.steps{gap:20px}.report{aspect-ratio:auto;min-height:130px}.store-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){
-  .steps,.value{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
   .steps article{display:grid;grid-template-columns:38% 1fr;gap:18px;align-items:center}
-  .steps h3{margin-top:0}.value{gap:10px}
+  .steps h3{margin-top:0}
 }
 @media(max-width:620px){.steps article{display:block}.steps{gap:28px}.steps h3{margin-top:15px}.report{aspect-ratio:2/1;font-size:14px}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -181,20 +203,20 @@ a.sample:after{content:"⤢";position:absolute;bottom:10px;right:10px;text-align
     <div>
       <h1>Phan Trọng Long</h1>
       <div class="role">Lead Game Designer</div>
-      <p>I design hybrid-casual and midcore games. I use AI to build playable prototypes and turn design decisions into tools and tests my team can reuse.</p>
+      <p>I design hybrid-casual and midcore games. With AI, I turn ideas into playable builds and reusable tools for game teams.</p>
       <a class="steam" href="steamdb.png" target="_blank" rel="noopener">
         <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h8q5 0 6 6l2 8q0 5-4 3l-5-5h-6l-5 5q-4 2-4-3l2-8q1-6 6-6Z"/><path d="M7 12h5m-2.5-2.5v5M18 13h.5M21 10h.5"/></svg>
         <strong>14,442 hours across 210 games on Steam</strong>
         <small>SteamDB&nbsp;↗</small>
       </a>
       <div class="contact"><span>Hanoi, Vietnam</span><a href="mailto:phantronglongvn@gmail.com">phantronglongvn@gmail.com</a><span>+84 336 544 016</span><a href="https://www.linkedin.com/in/long-phan-9ab08a3a4">LinkedIn</a></div>
-      <div class="jump"><a href="#workflow">My AI workflow</a><a href="#ai">Explore my prototypes</a></div>
+      <div class="jump"><a href="#workflow">My AI workflow</a><a href="#thien-kieu">Watch the HD-2D demo</a><a href="#ai">Explore my prototypes</a></div>
     </div>
     <div class="nums">
       <div><b>13+</b><span>years in game design</span></div>
       <div><b>23M+</b><span>downloads across 4 games I worked on</span></div>
       <div><b>8</b><span>people managed directly, largest team</span></div>
-      <div><b>4</b><span>game prototypes built with AI</span></div>
+      <div><b>5</b><span>game prototypes built with AI</span></div>
     </div>
   </div>
   <div class="career">
@@ -207,9 +229,59 @@ a.sample:after{content:"⤢";position:absolute;bottom:10px;right:10px;text-align
 </div></header>
 
 <section class="band" id="workflow" aria-labelledby="workflow-title"><div class="wrap">
-  <p class="kicker">AI in game development · Vân Sơn</p>
   <h2 id="workflow-title">How I build games with AI</h2>
-  <p class="intro">I decide what the player should experience and how to judge the result. I use Claude and Codex to implement the rules, generate art variants and automate checks. Here’s how that worked on my idle RPG, Cloud Peaks.</p>
+  <p class="intro">I use Claude and Codex to help studios playtest ideas early, keep art consistent across batches and rerun QA checks after each change.</p>
+  <div class="production">
+    <div>
+      <dl class="pipeline">
+        <div><dt>Game design</dt><dd>Core loops, combat rules and economy specs.</dd></div>
+        <div><dt>Production</dt><dd>MVP scope, milestones and task breakdowns.</dd></div>
+        <div><dt>Art & VFX</dt><dd>2D sprites, skill effects and batches of 16 icons.</dd></div>
+        <div><dt>Development</dt><dd>Unity/C# and web games, from code to builds.</dd></div>
+        <div><dt>Game servers</dt><dd>I can prototype APIs for saves and reward claims.</dd></div>
+        <div><dt>Balancing</dt><dd>Bot simulations and 13 tuning points across 120 stages.</dd></div>
+        <div><dt>QA automation</dt><dd>53/53 Unity checks passed. Five maps passed replay tests.</dd></div>
+      </dl>
+      <div class="workflow-more"><a href="#production-example">Vân Sơn · Art and QA examples</a><a href="#studio-skills">Studio projects</a></div>
+    </div>
+    <article id="thien-kieu" aria-labelledby="tk-title">
+      <div class="tk-media">
+        <video controls playsinline preload="none" poster="img/thien-kieu-lightning.webp" src="thien-kieu-lightning.mp4" aria-label="Thiên Kiều · Thiên Phạt / Heaven’s Wrath"></video>
+        <button hidden type="button" aria-label="Play / Phát Thiên Phạt"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M6 2L22 12L6 22Z"/></svg></button>
+      </div>
+      <div class="tk-title"><h3 id="tk-title">Thiên Kiều</h3><span>Unity · HD-2D · 1080p60</span></div>
+      <p><span>Turn-based tactical RPG</span> · <b>Heaven’s Wrath · 00:08</b></p>
+      <p>I timed the 2D animation and camera cut to the lightning strike. Water carries the shock to nearby enemies.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="studio-skills"><div class="wrap">
+  <h2>Studio titles</h2>
+  <p>15 projects across 11 studios. Select a game to see more.</p>
+  <div class="titles" id="titles"></div>
+</div></section>
+
+<section class="band lab" id="ai"><div class="wrap">
+  <h2>Games I built with AI, 2026</h2>
+  <p class="lead">I built both Giang Sơn prototypes and SKYNET 2046 solo with Claude and Codex. Each took 1–2 weeks to reach a playable build.</p>
+
+  <p class="featured-link"><a href="#thien-kieu">Thiên Kiều · <span>Heaven’s Wrath · 00:08</span> ↑</a></p>
+  <section class="game" id="van-son" aria-labelledby="van-son-title">
+    <div class="shots">
+      <a class="trailer" href="van-son.mp4" aria-label="Vân Sơn · Trailer · 00:30"><img loading="lazy" src="img/van-son.jpg" width="1080" height="1920" alt="Vân Sơn"></a>
+      <a href="img/van-son-battle.jpg"><img loading="lazy" src="img/van-son-battle.jpg" width="800" height="1600" alt="Vân Sơn – Chapter 11 battle" data-vi="Vân Sơn – Trận chiến chương 11"></a>
+      <a href="img/van-son-gear.jpg"><img loading="lazy" src="img/van-son-gear.jpg" width="960" height="1920" alt="Vân Sơn – Equipment for the Earth cultivator" data-vi="Vân Sơn – Trang bị của Thổ Tu"></a>
+    </div>
+    <div>
+      <span class="tag">Windows</span><span class="tag">Unity</span><span class="tag">Android prototype</span><span class="tag">Idle RPG</span>
+      <h3 id="van-son-title">Vân Sơn · Cloud Peaks</h3>
+      <p>Choose three cultivators, match their elements to the next boss and equip them between battles. I took the desktop game to a portrait Android prototype, added offline progression for mobile and prepared store artwork in English and Vietnamese.</p>
+      <div class="facts"><div><b>12</b><span>chapters</span></div><div><b>120</b><span>mountain peaks</span></div></div>
+      <div class="btns"><a class="btn" href="van-son.mp4">Watch trailer · 00:30</a></div>
+    </div>
+    <details id="production-example">
+      <summary>Behind the scenes · Design, art and QA</summary>
   <div class="steps">
     <article>
       <a class="sample" href="img/cloud-peaks-en.webp" data-local="cloud-peaks"><img loading="lazy" width="1024" height="500" src="img/cloud-peaks-en.webp" alt="Cloud Peaks promotional artwork" data-vi="Tranh giới thiệu Vân Sơn"></a>
@@ -231,36 +303,7 @@ a.sample:after{content:"⤢";position:absolute;bottom:10px;right:10px;text-align
       <p>Players who check in often should keep every minute of offline progress. I made that rule a repeatable test. It passed alongside checks for daily resets, reward limits and recovery from a damaged save.</p></div>
     </article>
   </div>
-  <div class="value">
-    <h3>What a studio gains</h3>
-    <div><p>A producer can play the idea before committing to a full content plan. Artists can review the next batch against the same reference. When a designer changes a reward, QA can rerun the original cases and flag unintended changes.</p>
-    <div class="workflow-more"><a href="#van-son">See the game and trailer</a><a href="#studio-skills">Studio projects</a></div></div>
-  </div>
-</div></section>
-
-<section class="band" id="studio-skills"><div class="wrap">
-  <h2>Studio titles</h2>
-  <p>15 projects across 11 studios. Select a game to see more.</p>
-  <div class="titles" id="titles"></div>
-</div></section>
-
-<section class="band lab" id="ai"><div class="wrap">
-  <h2>Games I built with AI, 2026</h2>
-  <p class="lead">I built both Giang Sơn prototypes and SKYNET 2046 solo with Claude and Codex. Each took 1–2 weeks to reach a playable build.</p>
-
-  <section class="game" id="van-son" aria-labelledby="van-son-title">
-    <div class="shots">
-      <a class="trailer" href="van-son.mp4" aria-label="Vân Sơn · Trailer · 00:30"><img loading="lazy" src="img/van-son.jpg" width="1080" height="1920" alt="Vân Sơn"></a>
-      <a href="img/van-son-battle.jpg"><img loading="lazy" src="img/van-son-battle.jpg" width="800" height="1600" alt="Vân Sơn – Chapter 11 battle" data-vi="Vân Sơn – Trận chiến chương 11"></a>
-      <a href="img/van-son-gear.jpg"><img loading="lazy" src="img/van-son-gear.jpg" width="960" height="1920" alt="Vân Sơn – Equipment for the Earth cultivator" data-vi="Vân Sơn – Trang bị của Thổ Tu"></a>
-    </div>
-    <div>
-      <span class="tag">Windows</span><span class="tag">Unity</span><span class="tag">Android prototype</span><span class="tag">Idle RPG</span>
-      <h3 id="van-son-title">Vân Sơn · Cloud Peaks</h3>
-      <p>Choose three cultivators, match their elements to the next boss and equip them between battles. I took the desktop game to a portrait Android prototype, added offline progression for mobile and prepared store artwork in English and Vietnamese.</p>
-      <div class="facts"><div><b>12</b><span>chapters</span></div><div><b>120</b><span>mountain peaks</span></div></div>
-      <div class="btns"><a class="btn" href="van-son.mp4">Watch trailer · 00:30</a></div>
-    </div>
+    </details>
     <details id="mobile-gallery">
       <summary>Mobile store gallery · 8 images</summary>
       <p class="note">Store mockups using the phone layout captured in the Windows build.</p>
@@ -397,12 +440,9 @@ document.getElementById("titles").innerHTML=titles.map(t=>`<a class="card" href=
 const VI={"I build AI-assisted game design workflows that teams can reuse across projects, from writing specs to testing and handoff.": "Tôi xây dựng quy trình Game Design với AI để đội ngũ có thể dùng lại ở nhiều dự án, từ viết đặc tả đến kiểm thử và bàn giao.", "Hanoi, Vietnam": "Hà Nội, Việt Nam", "years in game design": "năm làm game design", "people managed directly, largest team": "người, team lớn nhất quản lý trực tiếp", "AI game production": "Sản xuất game bằng AI", "Product Owner & GD (part-time)": "Product Owner & GD (part-time)", "Independent": "Độc lập", "AI games": "Game AI", "11/26–now": "11/26–nay", "Games I built with AI, 2026": "Game tôi làm bằng AI, 2026", "Mobile web, HTML5": "Web mobile, HTML5", "Auto-battler + club management": "Auto-battler + quản lý CLB", "PC and mobile layouts": "Giao diện PC và mobile", "Mobile portrait, HTML5 demo": "Mobile màn dọc, demo HTML5", "Auto-chess run across six medieval Asian kingdoms. Merge units, pick edicts, fight ghost teams of other players.": "Auto-chess xuyên sáu vương quốc châu Á thời trung cổ. Ghép quân, chọn chiếu chỉ, đấu với đội hình ghost của người chơi khác.", "units, 16 per nation": "đơn vị, 16 mỗi nước", "synergies + 7 formations": "tộc hệ + 7 trận hình", "edicts (relics)": "chiếu chỉ (relic)", "leaders": "thủ lĩnh", "Concept art, an in-game auto-battle and the house hub (PC layout).": "Concept art, trận auto-battle trong game và màn hình nhà võ (giao diện PC).", "Auto-battler of 6 Southeast Asian nations with a club-management layer: run a fighters' house through 4-tier league seasons, sign and train fighters, then send them into auto-battles.": "Auto-battler sáu nước Đông Nam Á kèm lớp quản lý CLB: điều hành một nhà võ qua các mùa giải 4 hạng, chiêu mộ và huấn luyện võ sĩ, rồi đưa họ vào trận auto-battle.", "units, 6 nations": "đơn vị, 6 nước", "clubs in a 4-tier league": "CLB trong giải 4 hạng", "fighter perks": "đặc tính võ sĩ", "royal edicts": "chiếu chỉ", "Coming soon": "Sắp ra mắt", "Sci-fi idle RPG: fight through 21 robot-held stages, seize the time gate, rebirth and go again.": "Idle RPG khoa học viễn tưởng: đánh qua 21 màn do robot chiếm giữ, giành cổng thời gian, rebirth và chơi lại.", "stages and bosses": "màn và boss", "skills in 3 weapon families": "kỹ năng trong 3 hệ vũ khí", "wireframed screens": "màn hình wireframe", "Play demo v2": "Chơi demo v2", "Studio titles": "Game ở các studio", "Tripsoft · 2021 · short project": "Tripsoft · 2021 · dự án ngắn", "Tofu · 2018 · short project": "Tofu · 2018 · dự án ngắn", "Hybrid-casual sim · Lead GD & PO": "Mô phỏng hybrid-casual · Lead GD & PO", "3D shoot 'em up · Lead GD": "Bắn máy bay 3D · Lead GD", "Web3 turn-based RPG · PO & GD": "RPG theo lượt Web3 · PO & GD", "Web3 card tactics · Game Designer": "Chiến thuật thẻ bài Web3 · Game Designer", "PC puzzle adventure · GD & Tester": "Giải đố phiêu lưu PC · GD & Tester", "Tower defense · Game Designer": "Thủ thành · Game Designer", "Kids EdTech · Lead GD": "Giáo dục trẻ em · Lead GD", "Card RPG · GD & UI": "RPG thẻ bài · GD & UI", "Turn-based card RPG · Junior GD": "RPG thẻ bài theo lượt · Junior GD", "New features and maps": "Tính năng và map mới", "Project team of 10": "Team dự án 10 người", "5M+ downloads, profitable": "5M+ lượt tải, có lãi", "12M+ downloads, profitable": "12M+ lượt tải, có lãi", "Released on multiple platforms": "Phát hành đa nền tảng", "500K+ downloads, profitable": "500K+ lượt tải, có lãi", "1M+ downloads": "1M+ lượt tải", "10 educational games": "10 game giáo dục", "Delivered to partner": "Bàn giao cho đối tác", "Commercial success": "Thành công thương mại", "What I bring": "Tôi mang lại gì", "Product": "Sản phẩm", "Data": "Dữ liệu", "AI production": "Sản xuất bằng AI", "Core loop and meta progression": "Core loop và meta progression", "Systems and combat design": "Thiết kế hệ thống và chiến đấu", "Game economy and balancing": "Game economy và cân bằng", "Monetization: IAP, battle pass, offers, rewarded ads": "Monetization: IAP, battle pass, offer, rewarded ads", "LiveOps and level design": "LiveOps và level design", "Product vision and roadmap": "Tầm nhìn và lộ trình sản phẩm", "Backlog and prioritisation": "Backlog và ưu tiên hóa", "Studio design QA process": "Quy trình QA thiết kế cho studio", "Leading and mentoring designers": "Dẫn dắt và mentor designer", "Firebase / GA4 tracking plans": "Kế hoạch tracking Firebase / GA4", "KPI design: retention, ARPDAU, LTV": "Thiết kế KPI: retention, ARPDAU, LTV", "Funnels and cohorts": "Funnel và cohort", "A/B test design with Remote Config": "Thiết kế A/B test với Remote Config", "Claude and Codex for code and data": "Claude và Codex cho code và dữ liệu", "Rapid prototyping to playable builds": "Prototype nhanh tới bản chơi được", "Let's make the next one": "Cùng làm game tiếp theo", "I focus on developing hybrid-casual and midcore games. I use AI to quickly turn ideas into playable prototypes and test gameplay early.": "Tôi tập trung phát triển game hybrid-casual và midcore. Tôi dùng AI để nhanh chóng biến ý tưởng thành prototype có thể chơi được và kiểm chứng gameplay từ sớm.", "downloads across 4 games I worked on": "lượt tải từ 4 game tôi tham gia", "game prototypes built with AI": "bản thử nghiệm game làm với AI", "I built both Giang Sơn prototypes and SKYNET 2046 solo with Claude and Codex. Each took 1–2 weeks to reach a playable build.": "Tôi tự phát triển hai bản Giang Sơn và SKYNET 2046 với Claude và Codex. Mỗi game mất 1–2 tuần để có bản chơi thử.", "Market research with Sensor Tower, AppMagic and GameRefinery": "Nghiên cứu thị trường với Sensor Tower, AppMagic và GameRefinery", "15 projects across 11 studios. Select a game to see more.": "15 dự án tại 11 studio. Chọn từng game để xem thêm.", "Sole designer on a team of 20. Reworked IAP and rewarded ads to improve ROAS and LTV.": "GD duy nhất trong đội 20 người. Tối ưu IAP và quảng cáo có thưởng, cải thiện ROAS và LTV.", "Led design from concept to MVP release with a team of 6.": "Dẫn dắt thiết kế từ ý tưởng đến phát hành MVP cùng đội 6 người.", "Built the team from scratch. Shipped with a team of 10. D1 retention reached 32%.": "Xây dựng đội ngũ từ đầu. Cùng đội 10 người phát hành game, đạt D1 retention 32%.", "Hybrid-casual action · Sole Game Designer": "Hybrid-casual action · GD duy nhất", "3D racing · Sole Game Designer": "Đua xe 3D · GD duy nhất", "3D parking · Sole Game Designer": "Đỗ xe 3D · GD duy nhất", "Space shooter · Took over and completed the project": "Bắn súng không gian · Tiếp quản và hoàn thành dự án", "planned events, 29 KPIs": "sự kiện trong kế hoạch đo lường, 29 KPI", "I’m looking for a Game Designer or Lead Game Designer role in mobile F2P.": "Tôi đang tìm vị trí Game Designer hoặc Lead Game Designer cho các dự án game mobile F2P.", "Build a fighting house, recruit and train fighters, then choose a formation and tactics for each 5v5 match. Manage a club through four league divisions.": "Điều hành một phủ, chiêu mộ và huấn luyện võ sĩ. Chọn đội hình và chiến thuật cho từng trận 5v5, dẫn dắt đội qua các mùa giải với 4 hạng đấu.", "Prototype demo": "Chơi bản demo"};
 VI["14,442 hours across 210 games on Steam"]="14.442 giờ chơi qua 210 tựa game trên Steam";
 Object.assign(VI,{
-  "I design hybrid-casual and midcore games. I use AI to build playable prototypes and turn design decisions into tools and tests my team can reuse.": "Tôi thiết kế game hybrid-casual và midcore. Tôi dùng AI để làm bản chơi thử và biến các quyết định thiết kế thành công cụ, bài kiểm tra mà cả đội có thể dùng lại.",
   "My AI workflow": "Quy trình làm game với AI",
   "Explore my prototypes": "Xem dự án game",
-  "AI in game development · Vân Sơn": "Ứng dụng AI trong sản xuất game · Vân Sơn",
   "How I build games with AI": "Cách tôi làm game với AI",
-  "I decide what the player should experience and how to judge the result. I use Claude and Codex to implement the rules, generate art variants and automate checks. Here’s how that worked on my idle RPG, Cloud Peaks.": "Tôi xác định trải nghiệm cần tạo cho người chơi và đặt tiêu chí đánh giá. Tôi dùng Claude và Codex để lập trình luật chơi, thử các hướng mỹ thuật và tự động hóa kiểm thử. Đây là cách tôi áp dụng quy trình đó cho Vân Sơn.",
   "Test the core loop": "Thử vòng lặp chính",
   "Could a battle stay readable in a narrow strip beside a work window? I built one loop in Unity. Three heroes fight, collect loot and fly to the next peak. I could judge the pacing before expanding to 12 chapters.": "Trong cửa sổ hẹp dọc mép màn hình, người chơi có nhìn rõ trận đấu không? Tôi dựng một vòng chơi trong Unity để xem nhịp đánh, nhặt đồ và bay sang đỉnh kế tiếp của ba tu sĩ trước khi mở rộng lên 12 chương.",
   "Set an art standard": "Chuẩn hóa cách làm icon",
@@ -413,16 +453,35 @@ Object.assign(VI,{
   "48 × 10 minutes": "48 lần × 10 phút",
   "Turn rules into tests": "Đưa luật chơi vào kiểm thử",
   "Players who check in often should keep every minute of offline progress. I made that rule a repeatable test. It passed alongside checks for daily resets, reward limits and recovery from a damaged save.": "Người chơi vào game thường xuyên vẫn phải được tính đủ từng phút vắng mặt. Tôi biến quy tắc này thành bài kiểm tra có thể chạy lại, cùng các bài kiểm tra về lượt nhận quà mỗi ngày, giới hạn thưởng và khôi phục dữ liệu khi bản lưu bị hỏng.",
-  "What a studio gains": "Giá trị cho studio",
-  "A producer can play the idea before committing to a full content plan. Artists can review the next batch against the same reference. When a designer changes a reward, QA can rerun the original cases and flag unintended changes.": "Producer có thể chơi thử để quyết định ý tưởng nào đáng đầu tư tiếp. Họa sĩ có mẫu chung để duyệt các đợt icon sau. Khi designer chỉnh mức thưởng, QA có thể chạy lại các tình huống cũ để phát hiện thay đổi ngoài ý muốn.",
-  "See the game and trailer": "Xem game và trailer",
   "Studio projects": "Dự án tại studio",
   "Android prototype": "Bản thử Android",
   "Choose three cultivators, match their elements to the next boss and equip them between battles. I took the desktop game to a portrait Android prototype, added offline progression for mobile and prepared store artwork in English and Vietnamese.": "Chọn ba tu sĩ, phối hệ để đối phó với yêu vương ở đỉnh tiếp theo và thay trang bị giữa các trận. Từ bản chạy dọc mép màn hình Windows, tôi phát triển thêm bản thử Android màn dọc, thiết kế thưởng vắng mặt cho mobile và làm bộ ảnh cửa hàng bằng tiếng Việt và tiếng Anh.",
   "Mobile store gallery · 8 images": "Bộ ảnh cửa hàng mobile · 8 ảnh",
   "Store mockups using the phone layout captured in the Windows build.": "Ảnh giới thiệu cho cửa hàng dùng giao diện điện thoại chụp từ bản Windows.",
   "Unity, C#, JavaScript and HTML5": "Unity, C#, JavaScript và HTML5",
-  "Art direction and automated QA": "Định hướng mỹ thuật và kiểm thử tự động"
+  "Art direction and automated QA": "Định hướng mỹ thuật và kiểm thử tự động",
+  "I design hybrid-casual and midcore games. With AI, I turn ideas into playable builds and reusable tools for game teams.": "Tôi thiết kế game hybrid-casual và midcore. Với AI, tôi biến ý tưởng thành bản chơi thử và công cụ cho cả đội dùng lại.",
+  "Watch the HD-2D demo": "Xem demo HD-2D",
+  "I use Claude and Codex to help studios playtest ideas early, keep art consistent across batches and rerun QA checks after each change.": "Tôi dùng Claude và Codex để giúp studio thử ý tưởng sớm, giữ phong cách mỹ thuật nhất quán và kiểm tra lỗi sau mỗi lần sửa.",
+  "Game design": "Thiết kế game",
+  "Core loops, combat rules and economy specs.": "Vòng lặp chính, luật chiến đấu, kinh tế game.",
+  "Production": "Sản xuất",
+  "MVP scope, milestones and task breakdowns.": "Chốt phạm vi MVP, chia việc và đặt mốc bàn giao.",
+  "Art & VFX": "Art & VFX",
+  "2D sprites, skill effects and batches of 16 icons.": "Sprite 2D, hiệu ứng chiêu và bộ 16 icon mỗi lượt.",
+  "Development": "Lập trình",
+  "Unity/C# and web games, from code to builds.": "Viết code Unity/C# và web, đóng gói bản chơi thử.",
+  "Game servers": "Server game",
+  "I can prototype APIs for saves and reward claims.": "Có thể dựng thử API lưu tiến độ và nhận thưởng.",
+  "Balancing": "Cân bằng",
+  "Bot simulations and 13 tuning points across 120 stages.": "Dùng bot mô phỏng, chỉnh độ khó 120 màn qua 13 mốc.",
+  "QA automation": "QA tự động",
+  "53/53 Unity checks passed. Five maps passed replay tests.": "53/53 bài kiểm tra Unity đạt. Replay khớp trên 5 bản đồ.",
+  "Vân Sơn · Art and QA examples": "Vân Sơn · Xem ví dụ art và QA",
+  "Turn-based tactical RPG": "RPG tu tiên chiến thuật theo lượt",
+  "Heaven’s Wrath · 00:08": "Thiên Phạt · 00:08",
+  "I timed the 2D animation and camera cut to the lightning strike. Water carries the shock to nearby enemies.": "Tôi căn chuyển động nhân vật 2D và nhịp chuyển góc máy theo cú sét. Nước dẫn điện khiến kẻ địch đứng gần cũng trúng đòn.",
+  "Behind the scenes · Design, art and QA": "Quy trình thực tế · Thiết kế, art và QA"
 }, {
   "Play now":"Chơi ngay",
   "Desktop idle RPG":"Game tu tiên treo máy",
@@ -431,8 +490,24 @@ Object.assign(VI,{
   "mountain peaks":"đỉnh núi",
   "Watch trailer · 00:30":"Xem trailer · 00:30"
 });
+const lightning=document.querySelector(".tk-media video");
+const startClip=document.querySelector(".tk-media button");
+startClip.hidden=false;
+lightning.controls=false;
+startClip.onclick=()=>{
+  startClip.hidden=true;
+  lightning.controls=true;
+  lightning.play().catch(()=>{startClip.hidden=false});
+};
+lightning.addEventListener("play",()=>{startClip.hidden=true;lightning.controls=true});
+const openExample=()=>{
+  if(location.hash==="#production-example")document.getElementById("production-example").open=true;
+};
+openExample();
+window.addEventListener("hashchange",openExample);
+document.querySelector('a[href="#production-example"]').onclick=()=>{document.getElementById("production-example").open=true};
 const viewer=document.getElementById("van-son-view");
-const stills=document.querySelectorAll("#workflow img[data-vi], #van-son img[data-vi], #giang-son img[data-vi]");
+const stills=document.querySelectorAll("#van-son img[data-vi], #giang-son img[data-vi]");
 for(const img of stills)img.dataset.en=img.alt;
 const pager=viewer.querySelector(".pager");
 const slides=[...document.querySelectorAll("[data-slide]")];
@@ -453,7 +528,7 @@ viewer.addEventListener("keydown",e=>{
   showSlide(current+(e.key==="ArrowLeft"?-1:1));
 });
 if(viewer.showModal){
-  for(const link of document.querySelectorAll("#workflow a.sample, #van-son a, #giang-son .bqart a")){
+  for(const link of document.querySelectorAll("#van-son a, #giang-son .bqart a")){
     link.setAttribute("aria-haspopup","dialog");
     link.addEventListener("click",e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
